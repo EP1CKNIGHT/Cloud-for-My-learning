@@ -1,31 +1,32 @@
 // Problem 14: Print an inverted letter pattern.
 #include <iostream>
 using namespace std;
-short ReadPositiveDigit(string Message)
+int ReadPositiveNumber(string Message)
 {
-    short Digit = 0; // Variable to store the user's input.
+    int Digit = 0; // Variable to store the user's input.
     do
     {
         cout << Message << endl; // Display the prompt message.
         cin >> Digit;            // Read the number entered by the user.
-    } while (Digit <= 0); // Repeat if the number is not positive.
+    } while (Digit <= 0 || Digit > 26); // Repeat if the number is not positive.
 
     return Digit; // Return the valid positive number.
 }
 
-void PrintNumberInInvertedPattaren(short Digit)
+void PrintLettersInInvertedPattaren(short Number)
 {
-    for (int i = 1; i <= Digit; i++)
+    for (int i = Number; i >= 0; --i)
     {
         for (int j = 1; j <= i; j++)
         {
-            cout << i;
+            cout << char(64 + i);
         }
         cout << endl;
     }
 }
 int main()
 {
-    PrintNumberInInvertedPattaren(ReadPositiveDigit("Enter a Positve Digit of a Number"));
+    int Number = ReadPositiveNumber("Enter a Positive Number betweeen (1 - 26 ) to Get Inverted Letter Pattern ");
+    PrintLettersInInvertedPattaren(Number);
     return 0;
 }
